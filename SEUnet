@@ -90,7 +90,8 @@ class DoubleConv(nn.Layer):
             nn.ReLU(),
             nn.Conv2D(mid_channels, out_channels, kernel_size=3, padding=1),
             nn.BatchNorm2D(out_channels),
-            nn.ReLU()
+            nn.ReLU(),
+            AttentionModule(out_channels)
         )
         if use_se:
             self.attention = AttentionModule(out_channels)
